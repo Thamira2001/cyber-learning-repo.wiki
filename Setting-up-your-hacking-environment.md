@@ -1,19 +1,23 @@
-Hacking environment setup using Docker 
+# Hacking environment setup using Docker 
 
-Pre requisites 
+## Pre requisites 
 - Have docker desktop installed properly 
 - have WSL 2 installed properly and enabled to use WSL 2 engine under general settings in docker desktop 
 - Make sure you have permission to run docker commands on your machine 
 
--  Docker 
+##  Docker 
 1.  Open up a terminal I am using powershell
 2.  Create your isolated docker network by using the command below 
 
 docker network create --driver bridge pentest-lab
 
+3.  to set up nmap use the command 
+
+apt update 
+apt install nmap 
 
 
-- Kali Linux 
+##  Kali Linux 
 
 1.  Now we need to run our kali linux in our container on our isolated network which you can do by running the command  below 
 
@@ -24,3 +28,11 @@ docker run -it --name kali --network pentest-lab kalilinux/kali-rolling bash
 
 
 - Vulnerable machines 
+1. To set up  the vulnerable machine use the commands below 
+
+docker pull bkimminich/juice-shop
+docker run -d --name juice-shop --network isolated_network -p 3000:3000 bkimminich/juice-shop
+
+2. This will map this vulnerable web app onto your local host 3000
+![image](https://github.com/user-attachments/assets/8e83f16c-76b0-440c-84d7-67fcf856de7b)
+

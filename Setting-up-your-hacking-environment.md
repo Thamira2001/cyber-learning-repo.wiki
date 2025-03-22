@@ -36,3 +36,12 @@ docker run -d --name juice-shop --network isolated_network -p 3000:3000 bkimmini
 2. This will map this vulnerable web app onto your local host 3000
 ![image](https://github.com/user-attachments/assets/8e83f16c-76b0-440c-84d7-67fcf856de7b)
 
+
+## Understanding the setup 
+docker network which is isolated will be running on a subnet of my IP 
+
+so the two containers will be running on the subnet which will not have access to the IP form within the subent
+
+![image](https://github.com/user-attachments/assets/67d34a6f-e987-4c13-8162-381e290c15fd)
+
+
